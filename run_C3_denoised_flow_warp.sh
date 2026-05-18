@@ -47,9 +47,10 @@ nohup python3 train_ablation.py \
   --eval_frac        0.1 \
   --eval_batches     16 \
   --save_every       5 \
+  --viz_every        10 \
   --seed             42 \
   --wandb_project    quanta-of-ablation \
   --wandb_run        C3_denoised_flow_warp \
-  > "$CKPT_DIR/train.log" 2>&1 &
+  > "$CKPT_DIR/train.log" 2> "$CKPT_DIR/err.log" &
 
-echo "Launched C3_denoised_flow_warp  PID=$!  log=$CKPT_DIR/train.log"
+echo "Launched C3_denoised_flow_warp  PID=$!  log=$CKPT_DIR/train.log  err=$CKPT_DIR/err.log"

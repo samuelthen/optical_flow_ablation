@@ -64,6 +64,8 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch.amp import GradScaler, autocast
 from torch.utils.data import DataLoader, Dataset
+import sys
+
 from tqdm import tqdm
 
 try:
@@ -71,6 +73,10 @@ try:
     WANDB_AVAILABLE = True
 except ImportError:
     WANDB_AVAILABLE = False
+
+# Disable tqdm progress bars when stdout/stderr is not a TTY (e.g. nohup log
+# files).  Epoch summaries via print() are unaffected and remain readable.
+_TQDM_DISABLE = not sys.stderr.isatty()
 
 # ─────────────────────────────────────────────────────────────────────────────
 # 0.  CONSTANTS
@@ -1036,7 +1042,8 @@ def train_one_epoch(
     total, n = 0.0, 0
 
     pbar = tqdm(loader, desc=f"Ep {epoch:03d} [{model.align_mode}]",
-                leave=False, total=max_steps if max_steps > 0 else len(loader))
+                leave=False, disable=_TQDM_DISABLE,
+                total=max_steps if max_steps > 0 else len(loader))
 
     for batch in pbar:
         spad       = batch["spad_mono_seq"].to(device)
@@ -1104,7 +1111,7 @@ def evaluate(model: QuantaMonoNet, loader: DataLoader,
     model.eval()
     psnr_vals, ssim_vals = [], []
 
-    for bi, batch in enumerate(tqdm(loader, desc="eval", leave=False)):
+    for bi, batch in enumerate(tqdm(loader, desc="eval", leave=False, disable=_TQDM_DISABLE)):
         spad       = batch["spad_mono_seq"].to(device)
         spad_avg   = batch["spad_avg_seq"].to(device)
         clean_luma = batch["clean_luma_seq"].to(device)
@@ -1139,6 +1146,73 @@ def _print_results(res: dict, split: str = "EVAL"):
     print(f"|  PSNR  :  {res['psnr']:>7.4f} dB                       |")
     print(f"|  SSIM  :  {res['ssim']:>7.4f}                          |")
     print(f"+----------------------------------------------+")
+
+
+@torch.no_grad()
+def log_viz_wandb(
+    model      : QuantaMonoNet,
+    loader     : DataLoader,
+    device     : torch.device,
+    epoch      : int,
+    global_step: int,
+    n_images   : int = 4,
+):
+    """
+    Log a grid of  [SPAD centre | Prediction | GT]  images to wandb.
+    Each row is one sample; rows are stacked vertically into a single panel.
+    Images are normalised to [0,1] before upload.
+    """
+    model.eval()
+    panels: List[np.ndarray] = []
+
+    for batch in loader:
+        if len(panels) >= n_images:
+            break
+        spad       = batch["spad_mono_seq"].to(device)
+        spad_avg   = batch["spad_avg_seq"].to(device)
+        clean_luma = batch["clean_luma_seq"].to(device)
+        gt_01      = batch["target_01"].unsqueeze(1).to(device)
+        pct99      = batch["pct99"].to(device)
+
+        gt_flows = None
+        if model.align_mode == "gt_flow_warp":
+            gt_flows = _compute_gt_flows(clean_luma, model.center, model.pus)
+
+        with autocast("cuda"):
+            pred = model(spad, spad_avg=spad_avg, gt_flows=gt_flows)
+
+        p01 = _to_01(pred, pct99)
+
+        for b in range(spad.shape[0]):
+            if len(panels) >= n_images:
+                break
+            # SPAD centre frame — already in [0,1]
+            spad_c = spad[b, model.center].float().cpu().numpy()
+            pred_c = p01 [b, 0          ].float().cpu().numpy()
+            gt_c   = gt_01[b, 0         ].float().cpu().numpy()
+
+            # Annotate with thin vertical separators (2 px, value=0.5)
+            sep = np.full((spad_c.shape[0], 2), 0.5, dtype=np.float32)
+            row = np.concatenate([spad_c, sep, pred_c, sep, gt_c], axis=1)
+            panels.append(row)
+
+    if not panels:
+        return
+
+    # Stack rows with a 4-px horizontal separator
+    hsep     = np.full((4, panels[0].shape[1]), 0.5, dtype=np.float32)
+    interleaved = []
+    for i, p in enumerate(panels):
+        interleaved.append(p)
+        if i < len(panels) - 1:
+            interleaved.append(hsep)
+    grid = np.concatenate(interleaved, axis=0)
+
+    # Convert to uint8 for wandb
+    grid_u8 = (np.clip(grid, 0, 1) * 255).astype(np.uint8)
+    caption  = f"SPAD centre | Pred | GT   (ep {epoch})"
+    wandb.log({"viz/samples": wandb.Image(grid_u8, caption=caption)},
+              step=global_step)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -1202,6 +1276,8 @@ def parse_args():
     p.add_argument("--wandb_run",     type=str, default="")
     p.add_argument("--no_wandb",      action="store_true")
     p.add_argument("--seed",          type=int, default=42)
+    p.add_argument("--viz_every",     type=int, default=10,
+                   help="Log sample images to wandb every N epochs (0=disable)")
 
     args = p.parse_args()
 
@@ -1391,6 +1467,11 @@ def main():
             wandb.log({"epoch": epoch, "train/loss_epoch": train_loss,
                        "test/psnr": test_psnr, "test/ssim": test_ssim,
                        "train/lr": lr_now}, step=global_step)
+
+            # Visualisation grid
+            if (args.viz_every > 0 and epoch % args.viz_every == 0
+                    and test_loader is not None):
+                log_viz_wandb(model, test_loader, device, epoch, global_step)
 
         with open(log_path, "a") as f:
             f.write(f"{epoch},{train_loss:.6f},{test_psnr:.4f},{test_ssim:.4f},{lr_now:.2e}\n")
