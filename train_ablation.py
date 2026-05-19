@@ -165,6 +165,15 @@ def _read_rgb(path: str, size: tuple) -> np.ndarray:
     if bgr is None:
         raise FileNotFoundError(path)
     rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+    # Center-crop to square BEFORE resizing to avoid aspect-ratio distortion.
+    # Widescreen frames (e.g. 512×1024) must not be squished to a square —
+    # that distorts optical flow statistics and scene geometry.
+    h, w = rgb.shape[:2]
+    if h != w:
+        sq = min(h, w)
+        y0 = (h - sq) // 2
+        x0 = (w - sq) // 2
+        rgb = rgb[y0:y0 + sq, x0:x0 + sq]
     if rgb.shape[0] != size[1] or rgb.shape[1] != size[0]:
         rgb = cv2.resize(rgb, size, interpolation=cv2.INTER_AREA)
     return rgb.astype(np.float32) / 255.0
@@ -835,7 +844,9 @@ class QuantaMonoNet(nn.Module):
             # Batch all T frames: (B*T, 1, H, W)
             frames_bt = spad.reshape(B * T, 1, H, W)
             denoised_bt = self.sf_denoiser(frames_bt)                 # (B*T, 1, H, W)
-            denoised = denoised_bt.reshape(B, T, H, W)
+            # Cast to float32: quantile() and Farneback require it;
+            # denoised_bt may be fp16 when called inside autocast.
+            denoised = denoised_bt.float().reshape(B, T, H, W)
 
             # Per-frame normalisation to [0, 1] for Farneback
             flat     = denoised.reshape(B, T, -1)
