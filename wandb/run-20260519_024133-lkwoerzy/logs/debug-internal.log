@@ -1,0 +1,17 @@
+{"time":"2026-05-19T02:41:34.101876585Z","level":"INFO","msg":"wandb-core"}
+{"time":"2026-05-19T02:41:34.102459139Z","level":"INFO","msg":"stream: starting","core version":"0.26.0"}
+{"time":"2026-05-19T02:41:34.486736192Z","level":"INFO","msg":"stream: created new stream","id":"lkwoerzy"}
+{"time":"2026-05-19T02:41:34.486813658Z","level":"INFO","msg":"handler: started"}
+{"time":"2026-05-19T02:41:34.486886627Z","level":"INFO","msg":"stream: started"}
+{"time":"2026-05-19T02:41:34.486909862Z","level":"INFO","msg":"sender: started"}
+{"time":"2026-05-19T02:41:34.486907479Z","level":"INFO","msg":"writer: started","stream_id":"lkwoerzy"}
+{"time":"2026-05-19T02:41:35.621393583Z","level":"INFO","msg":"filestream: sending request","total_files":1,"console_offset":0,"console_lines":1}
+{"time":"2026-05-19T02:41:36.04185881Z","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-05-19T02:41:50.622232907Z","level":"INFO","msg":"filestream: sending request","total_files":2,"events_offset":0,"events_lines":2,"console_offset":1,"console_lines":2,"uploaded_len":2}
+{"time":"2026-05-19T02:41:51.131168781Z","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-05-19T02:42:05.621502997Z","level":"INFO","msg":"filestream: sending request","total_files":3,"history_offset":0,"history_lines":43,"events_offset":2,"events_lines":2}
+{"time":"2026-05-19T02:42:06.17926572Z","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-05-19T02:42:20.622243322Z","level":"INFO","msg":"filestream: sending request","total_files":3,"history_offset":43,"history_lines":78,"events_offset":4,"events_lines":2}
+{"time":"2026-05-19T02:42:21.221452186Z","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-05-19T02:42:35.621679892Z","level":"INFO","msg":"filestream: sending request","total_files":3,"history_offset":121,"history_lines":78,"events_offset":6,"events_lines":2}
+{"time":"2026-05-19T02:42:36.134501063Z","level":"INFO","msg":"filestream: request sent","status":"200 OK"}

@@ -1,0 +1,5 @@
+[device] cuda
+[sf_denoiser] loaded /home/samuel/quanta_fuse_v2_b/runs_ablation/A_single/ckpts/best_model.pth  params=4.24M  (frozen)
+[model] denoised_flow_warp  T=11  base_c=32  n_blocks=2  n_fpm=2  λ=0.0  trainable=4.25M  total=8.49M
+[split] train_scenes=224  eval_scenes=25  train_samples=224  eval_samples=4056
+[auto] samples_per_scene: 1 -> 36 to satisfy steps_per_epoch=2000

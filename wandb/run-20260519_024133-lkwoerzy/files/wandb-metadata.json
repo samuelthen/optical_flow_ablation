@@ -1,0 +1,108 @@
+{
+  "os": "Linux-6.8.0-110-generic-x86_64-with-glibc2.35",
+  "python": "CPython 3.10.12",
+  "startedAt": "2026-05-19T02:41:33.867074Z",
+  "args": [
+    "--align_mode",
+    "dcn",
+    "--num_input_frames",
+    "11",
+    "--lambda_offset",
+    "1.0",
+    "--offset_t",
+    "10.0",
+    "--data_root",
+    "/home/samuel/dataset/i2-2kfps_v1_png",
+    "--ckpt_dir",
+    "runs/E_dcn_gt_offset",
+    "--epochs",
+    "100",
+    "--steps_per_epoch",
+    "2000",
+    "--batch",
+    "4",
+    "--lr",
+    "2e-4",
+    "--base_c",
+    "32",
+    "--n_blocks",
+    "2",
+    "--n_fpm",
+    "2",
+    "--crop",
+    "256",
+    "--img_size",
+    "512",
+    "--workers",
+    "4",
+    "--eval_frac",
+    "0.1",
+    "--eval_batches",
+    "16",
+    "--save_every",
+    "5",
+    "--viz_every",
+    "10",
+    "--seed",
+    "42",
+    "--wandb_project",
+    "quanta-of-ablation",
+    "--wandb_run",
+    "E_dcn_gt_offset"
+  ],
+  "program": "/home/samuel/optical_flow_ablation/train_ablation.py",
+  "codePath": "train_ablation.py",
+  "codePathLocal": "train_ablation.py",
+  "git": {
+    "commit": "eea262c95d57d23a4c7043159a34d068ef8a6db3"
+  },
+  "email": "sthensj@gmail.com",
+  "root": "/home/samuel/optical_flow_ablation",
+  "host": "pentas01",
+  "executable": "/usr/bin/python3",
+  "cpu_count": 32,
+  "cpu_count_logical": 64,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "gpu_count": 4,
+  "disk": {
+    "/": {
+      "total": "43845084803072",
+      "used": "31092809416704"
+    }
+  },
+  "memory": {
+    "total": "540284907520"
+  },
+  "gpu_nvidia": [
+    {
+      "name": "NVIDIA GeForce RTX 4090",
+      "memoryTotal": "25757220864",
+      "cudaCores": 16384,
+      "architecture": "Ada",
+      "uuid": "GPU-f9795f1e-6dce-984f-8186-059ab1e8a6d5"
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4090",
+      "memoryTotal": "25757220864",
+      "cudaCores": 16384,
+      "architecture": "Ada",
+      "uuid": "GPU-27b8f6a2-d6b9-49e6-b656-499d00f59d3b"
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4090",
+      "memoryTotal": "25757220864",
+      "cudaCores": 16384,
+      "architecture": "Ada",
+      "uuid": "GPU-fc3e2ebb-99dc-f150-56be-e0c83e50f2ee"
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4090",
+      "memoryTotal": "25757220864",
+      "cudaCores": 16384,
+      "architecture": "Ada",
+      "uuid": "GPU-655f6629-0286-ad78-5b69-692814eb89e3"
+    }
+  ],
+  "cudaVersion": "13.0",
+  "writerId": "gi98yjtkbc2s8heqp7qn5lgcw7d3bl6i"
+}

@@ -1,0 +1,179 @@
+_wandb:
+    value:
+        cli_version: 0.26.0
+        e:
+            n3rc4o2h760hnipxqxzqc34t6164mh74:
+                args:
+                    - --align_mode
+                    - denoised_flow_warp
+                    - --num_input_frames
+                    - "11"
+                    - --lambda_offset
+                    - "0.0"
+                    - --sf_ckpt
+                    - /home/samuel/quanta_fuse_v2_b/runs_ablation/A_single/ckpts/best_model.pth
+                    - --data_root
+                    - /home/samuel/dataset/i2-2kfps_v1_png
+                    - --ckpt_dir
+                    - runs/C3_denoised_flow_warp
+                    - --epochs
+                    - "100"
+                    - --steps_per_epoch
+                    - "2000"
+                    - --batch
+                    - "4"
+                    - --lr
+                    - "2e-4"
+                    - --base_c
+                    - "32"
+                    - --n_blocks
+                    - "2"
+                    - --n_fpm
+                    - "2"
+                    - --crop
+                    - "256"
+                    - --img_size
+                    - "768"
+                    - --workers
+                    - "4"
+                    - --eval_frac
+                    - "0.1"
+                    - --eval_batches
+                    - "16"
+                    - --save_every
+                    - "5"
+                    - --viz_every
+                    - "10"
+                    - --seed
+                    - "42"
+                    - --wandb_project
+                    - quanta-of-ablation
+                    - --wandb_run
+                    - C3_denoised_flow_warp
+                codePath: train_ablation.py
+                codePathLocal: train_ablation.py
+                cpu_count: 32
+                cpu_count_logical: 64
+                cudaVersion: "13.0"
+                disk:
+                    /:
+                        total: "43845084803072"
+                        used: "30982901850112"
+                email: sthensj@gmail.com
+                executable: /usr/bin/python3
+                git:
+                    commit: 2cace092272aacdf79e28b4f77e5c7c908cd8715
+                gpu: NVIDIA GeForce RTX 4090
+                gpu_count: 4
+                gpu_nvidia:
+                    - architecture: Ada
+                      cudaCores: 16384
+                      memoryTotal: "25757220864"
+                      name: NVIDIA GeForce RTX 4090
+                      uuid: GPU-f9795f1e-6dce-984f-8186-059ab1e8a6d5
+                    - architecture: Ada
+                      cudaCores: 16384
+                      memoryTotal: "25757220864"
+                      name: NVIDIA GeForce RTX 4090
+                      uuid: GPU-27b8f6a2-d6b9-49e6-b656-499d00f59d3b
+                    - architecture: Ada
+                      cudaCores: 16384
+                      memoryTotal: "25757220864"
+                      name: NVIDIA GeForce RTX 4090
+                      uuid: GPU-fc3e2ebb-99dc-f150-56be-e0c83e50f2ee
+                    - architecture: Ada
+                      cudaCores: 16384
+                      memoryTotal: "25757220864"
+                      name: NVIDIA GeForce RTX 4090
+                      uuid: GPU-655f6629-0286-ad78-5b69-692814eb89e3
+                host: pentas01
+                memory:
+                    total: "540284907520"
+                os: Linux-6.8.0-110-generic-x86_64-with-glibc2.35
+                program: /home/samuel/optical_flow_ablation/train_ablation.py
+                python: CPython 3.10.12
+                root: /home/samuel/optical_flow_ablation
+                startedAt: "2026-05-18T09:49:19.290786Z"
+                writerId: n3rc4o2h760hnipxqxzqc34t6164mh74
+        m: []
+        python_version: 3.10.12
+        t:
+            "1":
+                - 1
+            "2":
+                - 1
+            "3":
+                - 2
+                - 13
+                - 16
+                - 61
+            "4": 3.10.12
+            "5": 0.26.0
+            "8":
+                - 2
+            "12": 0.26.0
+            "13": linux-x86_64
+align_mode:
+    value: denoised_flow_warp
+base_c:
+    value: 32
+batch:
+    value: 4
+bins:
+    value: 7
+ckpt:
+    value: ""
+ckpt_dir:
+    value: runs/C3_denoised_flow_warp
+crop:
+    value: 256
+data_root:
+    value: /home/samuel/dataset/i2-2kfps_v1_png
+epochs:
+    value: 100
+eval_batches:
+    value: 16
+eval_frac:
+    value: 0.1
+eval_only:
+    value: false
+img_size:
+    value: 768
+lambda_offset:
+    value: 0
+lr:
+    value: 0.0002
+n_blocks:
+    value: 2
+n_fpm:
+    value: 2
+no_wandb:
+    value: false
+num_input_frames:
+    value: 11
+offset_t:
+    value: 10
+ppp:
+    value: 3.25
+samples_per_scene:
+    value: 1
+save_every:
+    value: 5
+seed:
+    value: 42
+sf_ckpt:
+    value: /home/samuel/quanta_fuse_v2_b/runs_ablation/A_single/ckpts/best_model.pth
+start_step:
+    value: 0
+steps_per_epoch:
+    value: 2000
+test_root:
+    value: ""
+viz_every:
+    value: 10
+wandb_project:
+    value: quanta-of-ablation
+wandb_run:
+    value: C3_denoised_flow_warp
+workers:
+    value: 4

@@ -27,7 +27,7 @@ nohup python3 train_ablation.py \
   --n_blocks         2 \
   --n_fpm            2 \
   --crop             256 \
-  --img_size         768 \
+  --img_size         512 \
   --workers          4 \
   --eval_frac        0.1 \
   --eval_batches     16 \

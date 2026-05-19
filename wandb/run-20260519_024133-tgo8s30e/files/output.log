@@ -1,0 +1,3 @@
+[model] dcn  T=11  base_c=32  n_blocks=2  n_fpm=2  λ=0.0  trainable=4.47M  total=4.47M
+[split] train_scenes=224  eval_scenes=25  train_samples=224  eval_samples=4056
+[auto] samples_per_scene: 1 -> 36 to satisfy steps_per_epoch=2000
