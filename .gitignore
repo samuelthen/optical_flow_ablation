@@ -1,0 +1,22 @@
+# Training artifacts
+runs/*/
+wandb/
+
+# Checkpoints
+*.pth
+*.pt
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs
+*.log
+
+# Data / outputs
+*.png
+*.jpg
+
+# Vendored reference clones
+/Quanta_Video_Restoration-QUIVER-/
